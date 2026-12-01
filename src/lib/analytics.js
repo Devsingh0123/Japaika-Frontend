@@ -50,7 +50,7 @@ export function trackEvent(eventName, params = {}) {
  * Tracks GA4 Standard E-Commerce: view_item_list
  * Fired when a list/array of items is presented to the user (e.g. recharge pack modal)
  */
-export function trackViewItemList({ items = [], itemListName = "Pack List", currency = "INR" }) {
+export function trackViewItemList({ items = [], itemListName = "Pack List", currency = "USD" }) {
   if (!Array.isArray(items) || items.length === 0) return
   pushDataLayer({ ecommerce: null })
   pushDataLayer({
@@ -72,7 +72,7 @@ export function trackViewItemList({ items = [], itemListName = "Pack List", curr
  * Tracks GA4 Standard E-Commerce: select_item
  * Fired when a user selects a specific item from a list or modal
  */
-export function trackSelectItem({ item, itemListName = "Pack List", currency = "INR", value }) {
+export function trackSelectItem({ item, itemListName = "Pack List", currency = "USD", value }) {
   if (!item) return
   pushDataLayer({ ecommerce: null })
   pushDataLayer({
@@ -96,13 +96,13 @@ export function trackSelectItem({ item, itemListName = "Pack List", currency = "
  * Tracks GA4 Standard E-Commerce: view_item
  * Fired when a user views detailed breakdown/order review for a specific item
  */
-export function trackViewItem({ item, currency = "INR", value }) {
+export function trackViewItem({ item, currency = "USD", value }) {
   if (!item) return
   pushDataLayer({ ecommerce: null }) // Clear previous ecommerce object per GA4 spec
   pushDataLayer({
     event: "view_item",
     ecommerce: {
-      currency: (currency || "INR").toUpperCase(),
+      currency: (currency || "USD").toUpperCase(),
       value: Number(value || item.price || 0),
       items: [
         {
@@ -121,13 +121,13 @@ export function trackViewItem({ item, currency = "INR", value }) {
  * Tracks GA4 Standard E-Commerce: begin_checkout
  * Fired when user confirms their selection and clicks to open payment
  */
-export function trackBeginCheckout({ item, currency = "INR", value, coupon }) {
+export function trackBeginCheckout({ item, currency = "USD", value, coupon }) {
   if (!item) return
   pushDataLayer({ ecommerce: null })
   pushDataLayer({
     event: "begin_checkout",
     ecommerce: {
-      currency: (currency || "INR").toUpperCase(),
+      currency: (currency || "USD").toUpperCase(),
       value: Number(value || 0),
       coupon: coupon ? String(coupon) : undefined,
       items: [
@@ -150,7 +150,7 @@ export function trackBeginCheckout({ item, currency = "INR", value, coupon }) {
 export function trackPurchase({
   transactionId,
   value,
-  currency = "INR",
+  currency = "USD",
   tax = 0,
   coupon,
   items = [],
@@ -161,7 +161,7 @@ export function trackPurchase({
     ecommerce: {
       transaction_id: String(transactionId),
       value: Number(value || 0),
-      currency: (currency || "INR").toUpperCase(),
+      currency: (currency || "USD").toUpperCase(),
       tax: Number(tax || 0),
       coupon: coupon ? String(coupon) : undefined,
       items: items.map((item, idx) => ({
@@ -198,7 +198,7 @@ export function setUserContext(user) {
     user_properties: {
       has_birth_chart: Boolean(user.onboardingCompleted),
       credit_balance: user.creditBalance ?? user.credit_balance ?? 0,
-      currency: user.currency || "INR",
+      currency: user.currency || "USD",
     },
   })
 }

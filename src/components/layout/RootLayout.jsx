@@ -233,7 +233,7 @@ export default function RootLayout() {
             onOpenAuth={handleOpenAuth}
             initialPromoCode={buyModalOptions?.promoCode}
             initialPackId={buyModalOptions?.packId}
-            currency={buyModalOptions?.currency || user?.currency || "INR"}
+            currency={buyModalOptions?.currency || "USD"}
           />
         </Suspense>
       )}
@@ -250,7 +250,7 @@ export default function RootLayout() {
             onOpenAuth={handleOpenAuth}
             initialPromoCode={buyReportsModalOptions?.promoCode}
             initialPackId={buyReportsModalOptions?.packId}
-            currency={buyReportsModalOptions?.currency || user?.currency || "INR"}
+            currency={buyReportsModalOptions?.currency || "USD"}
           />
         </Suspense>
       )}

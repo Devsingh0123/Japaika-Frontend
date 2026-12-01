@@ -5,7 +5,7 @@ import { normalizeCurrency } from "@/lib/utils";
  * Fetch packages & coupons catalog from backend (strictly INR or USD)
  * @param {string} currency - "INR" | "USD"
  */
-export const fetchBillingCatalog = async (currency = "INR") => {
+export const fetchBillingCatalog = async (currency = "USD") => {
   const safeCurrency = normalizeCurrency(currency);
   const response = await apiClient.get(`/billing/packs?currency=${safeCurrency}`);
   return response.data;
@@ -14,7 +14,7 @@ export const fetchBillingCatalog = async (currency = "INR") => {
 /**
  * Validate a promo coupon and preview GST breakdown
  */
-export const validateCoupon = async ({ packId, couponCode, currency = "INR", billingState }) => {
+export const validateCoupon = async ({ packId, couponCode, currency = "USD", billingState }) => {
   const safeCurrency = normalizeCurrency(currency);
   const safeState = billingState || (safeCurrency === "USD" ? "International" : "Delhi");
   const response = await apiClient.post("/billing/validate-coupon", {
@@ -33,7 +33,7 @@ export const validateCoupon = async ({ packId, couponCode, currency = "INR", bil
 export const createRazorpayOrder = async ({
   packId,
   itemType = "questions",
-  currency = "INR",
+  currency = "USD",
   couponCode = "",
   billingState,
 }) => {

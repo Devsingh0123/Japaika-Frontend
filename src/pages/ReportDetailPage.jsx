@@ -801,7 +801,7 @@ export default function ReportDetailPage() {
         isOpen={isBuyModalOpen}
         onClose={() => setIsBuyModalOpen(false)}
         onOpenAuth={context.onOpenAuth || context.onOpenBindModal}
-        currency={user?.currency || "INR"}
+        currency="USD"
         onSelectPackage={() => {
           setIsBuyModalOpen(false)
           // User now has credits, can immediately trigger unlock

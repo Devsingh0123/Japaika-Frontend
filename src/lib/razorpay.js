@@ -11,7 +11,7 @@
  * @param {string} options.orderId - Backend-generated Razorpay order ID
  * @param {number} [options.amountSubunits] - Amount in subunits (e.g. 79900 for ₹799)
  * @param {number} [options.amount] - Amount in standard currency units (e.g. 799)
- * @param {string} [options.currency="INR"] - ISO currency code
+ * @param {string} [options.currency="USD"] - ISO currency code
  * @param {string} [options.name="Japaika"] - Merchant business name
  * @param {string} [options.description] - Product or pack description
  * @param {string} [options.image="/japaikaLogo.svg"] - Brand logo URL
@@ -26,7 +26,7 @@ export const openRazorpayCheckout = ({
   orderId,
   amountSubunits,
   amount,
-  currency = "INR",
+  currency = "USD",
   name = "Japaika",
   description = "Japaika Consultation",
   image = "/japaikaLogo.svg",
@@ -53,7 +53,7 @@ export const openRazorpayCheckout = ({
 
   // Razorpay expects amount in smallest currency subunit (paise/cents)
   const finalSubunits = amountSubunits || Math.round(Number(amount || 0) * 100);
-  const safeCurrency = String(currency || "INR").trim().toUpperCase() === "USD" ? "USD" : "INR";
+  const safeCurrency = String(currency || "USD").trim().toUpperCase() === "INR" ? "INR" : "USD";
 
   const options = {
     key: activeKey,

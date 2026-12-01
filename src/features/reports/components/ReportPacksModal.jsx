@@ -74,7 +74,7 @@ export default function ReportPacksModal({
   onSelectPackage,
   initialPromoCode,
   initialPackId,
-  currency = "INR",
+  currency = "USD",
 }) {
   const dispatch = useDispatch()
   const { isAuthenticated, user } = useSelector((state) => state.auth)
@@ -147,7 +147,7 @@ export default function ReportPacksModal({
         const backendCurrency = normalizeCurrency(catalogData?.currency || targetCurr)
         const rawCurrencies = catalogData?.supportedCurrencies || SUPPORTED_CURRENCIES
         const availableCurrencies = Array.isArray(rawCurrencies)
-          ? rawCurrencies.filter((c) => SUPPORTED_CURRENCIES.includes(c))
+          ? SUPPORTED_CURRENCIES.filter((c) => rawCurrencies.includes(c))
           : SUPPORTED_CURRENCIES
 
         setActiveCurrency(backendCurrency)

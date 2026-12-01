@@ -102,7 +102,7 @@ function getPrimaryCouponForPack(pkg, coupons) {
   return matching[0] || null
 }
 
-function computePackWithCouponPricing(pkg, coupon, activeCurrency = "INR") {
+function computePackWithCouponPricing(pkg, coupon, activeCurrency = "USD") {
   const basePricing = getPackPricing(pkg, activeCurrency)
   const subtotal = Number(basePricing.originalPrice || 0)
   const curr = basePricing.currency
@@ -191,7 +191,7 @@ function computePackWithCouponPricing(pkg, coupon, activeCurrency = "INR") {
   }
 }
 
-function formatCouponBadgeText(coupon, currency = "INR", discountAmount = null) {
+function formatCouponBadgeText(coupon, currency = "USD", discountAmount = null) {
   if (!coupon) return ""
   const type = String(coupon.discount_type || "").toLowerCase()
   const val = Number(coupon.discount_value || 0)
@@ -215,7 +215,7 @@ export default function QuestionPacksModal({
   onOpenAuth,
   initialPromoCode,
   initialPackId,
-  currency = "INR",
+  currency = "USD",
 }) {
   const dispatch = useDispatch()
   const { isAuthenticated, user } = useSelector((state) => state.auth)
@@ -270,7 +270,7 @@ export default function QuestionPacksModal({
         const backendCurrency = normalizeCurrency(catalogData?.currency || targetCurr)
         const rawCurrencies = catalogData?.supportedCurrencies || SUPPORTED_CURRENCIES
         const availableCurrencies = Array.isArray(rawCurrencies)
-          ? rawCurrencies.filter((c) => SUPPORTED_CURRENCIES.includes(c))
+          ? SUPPORTED_CURRENCIES.filter((c) => rawCurrencies.includes(c))
           : SUPPORTED_CURRENCIES
 
         setActiveCurrency(backendCurrency)

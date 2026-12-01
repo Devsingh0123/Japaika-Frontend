@@ -52,12 +52,12 @@ export default function Footer() {
       {/* Decorative Japaika Astrolabe Mandala Watermark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -right-20 sm:-bottom-36 sm:-right-16 w-[440px] h-[440px] sm:w-[660px] sm:h-[660px] opacity-[0.16] dark:opacity-[0.07] select-none z-0 [mask-image:radial-gradient(circle_at_center,black_35%,transparent_75%)]"
+        className="pointer-events-none absolute inset-3 sm:inset-y-4 sm:inset-x-6 lg:inset-x-10 flex items-center justify-end opacity-[0.16] dark:opacity-[0.07] select-none z-0"
       >
         <img
           src="/japaikaLogo.svg"
           alt=""
-          className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal filter dark:brightness-115"
+          className="h-full max-h-full max-w-full w-auto aspect-square object-contain object-right mix-blend-multiply dark:mix-blend-normal filter dark:brightness-115"
         />
       </div>
 
@@ -327,11 +327,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Bottom Copyright & Theme Toggle */}
-          <div className="pt-4 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-foreground font-medium">
-            <div className="text-center sm:text-left font-mono px-3 py-1 rounded-full bg-card/80 border border-border/60 text-[11px] sm:text-xs">
-              © 2026 Veltex Services Private Limited
-            </div>
+          {/* Bottom Theme Toggle */}
+          <div className="pt-4 border-t border-border/50 flex items-center justify-center sm:justify-end gap-4 text-xs text-foreground font-medium">
             <button
               type="button"
               onClick={toggleTheme}

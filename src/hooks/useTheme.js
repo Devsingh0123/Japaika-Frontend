@@ -6,7 +6,7 @@ export function useTheme() {
       const stored = localStorage.getItem("theme");
       if (stored === "dark" || stored === "light") return stored;
     }
-    return "dark";
+    return "light";
   });
 
   useEffect(() => {

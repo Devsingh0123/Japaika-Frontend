@@ -11,24 +11,24 @@ export const CURRENCY_SYMBOLS = {
 }
 
 /**
- * Strictly normalizes currency to either "INR" or "USD". Defaults to "INR".
+ * Strictly normalizes currency to either "USD" or "INR". Defaults to "USD".
  * @param {string} currency
- * @returns {"INR" | "USD"}
+ * @returns {"USD" | "INR"}
  */
 export function normalizeCurrency(currency) {
-  const curr = String(currency || "INR").trim().toUpperCase()
-  return curr === "USD" ? "USD" : "INR"
+  const curr = String(currency || "USD").trim().toUpperCase()
+  return curr === "INR" ? "INR" : "USD"
 }
 
 /**
  * Format currency with proper symbol and locale formatting (strictly INR or USD)
  * @param {number|string} amount - price
- * @param {string} currency - "INR", "USD"
+ * @param {string} currency - "USD", "INR"
  * @param {Object} [options]
  * @param {boolean} [options.showDecimals] - force displaying decimals
- * @returns {string} e.g. "₹799", "$9.99"
+ * @returns {string} e.g. "$9.99", "₹799"
  */
-export function formatCurrency(amount, currency = "INR", options = {}) {
+export function formatCurrency(amount, currency = "USD", options = {}) {
   const num = Number(amount) || 0
   const curr = normalizeCurrency(currency)
   const symbol = CURRENCY_SYMBOLS[curr]
@@ -54,7 +54,7 @@ export function formatCurrency(amount, currency = "INR", options = {}) {
  * @param {string} currentCurrency - active currency code ("INR" | "USD")
  * @returns {{ originalPrice: number, offerPrice: number, currency: "INR" | "USD" }}
  */
-export function getPackPricing(pkg, currentCurrency = "INR") {
+export function getPackPricing(pkg, currentCurrency = "USD") {
   const curr = normalizeCurrency(currentCurrency || pkg?.currency)
   if (!pkg) {
     return { originalPrice: 0, offerPrice: 0, currency: curr }
@@ -63,7 +63,7 @@ export function getPackPricing(pkg, currentCurrency = "INR") {
   // Handle nested prices JSON if present (strictly INR or USD)
   const nested =
     pkg.prices && typeof pkg.prices === "object" && !Array.isArray(pkg.prices)
-      ? pkg.prices[curr] || pkg.prices["INR"] || pkg.prices
+      ? pkg.prices[curr] || pkg.prices["USD"] || pkg.prices["INR"] || pkg.prices
       : null
 
   const original =

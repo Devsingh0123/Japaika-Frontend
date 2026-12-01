@@ -31,4 +31,4 @@ export const INDIAN_GST_STATES = [
   "Other Indian State / UT",
 ];
 
-export const SUPPORTED_CURRENCIES = ["INR", "USD"];
+export const SUPPORTED_CURRENCIES = ["USD", "INR"];
